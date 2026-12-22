@@ -1,196 +1,207 @@
-<!DOCTYPE HTML>
-<!--
-	Astral by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-127032418-1"></script>
-		<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-		gtag('config', 'UA-127032418-1');
-		</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vangelis Spathonis, Senior Full-Stack Engineer</title>
+<meta name="description" content="Vangelis Spathonis is a senior front-end and full-stack engineer in Athens, building React, TypeScript and .NET products with AI features. Co-founder and CTO of Habulo.">
+<meta property="og:title" content="Vangelis Spathonis, Senior Full-Stack Engineer">
+<meta property="og:description" content="React, TypeScript and .NET products with AI features. Co-founder and CTO of Habulo.">
+<meta property="og:url" content="https://baggelisp.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E3B5C;
+    --paper: #EEF2F1;
+    --olive: #6E7A3C;
+    --slate: #4E5B66;
+    --rule: #CBD3D6;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --text: "Source Serif 4", Georgia, serif;
+    --gutter: 9rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.65 var(--text);
+  }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; border-radius: 2px; }
 
-		<title>Vangelis Spathonis | Personal portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  .page { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
 
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="stylesheet" href="assets/css/custom.css" />
-		
-		<script>
-		window.location.replace("https://baggelisp.vercel.app/");
-		</script>
-		
-	</head>
-	<body class="is-preload">
+  /* Hero: the one loud thing on the page */
+  header { padding: 5.5rem 0 4.5rem; border-bottom: 1px solid var(--rule); }
+  .name {
+    font: 600 1.125rem/1.2 var(--display);
+    margin: 0 0 2.25rem;
+    color: var(--slate);
+  }
+  h1 {
+    font: 800 clamp(2.5rem, 6.4vw, 5rem)/1.02 var(--display);
+    letter-spacing: -0.035em;
+    margin: 0;
+    max-width: 15ch;
+  }
+  .lede { max-width: 38rem; margin: 2rem 0 0; font-size: 1.25rem; color: var(--slate); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 2.25rem 0 0; padding: 0; list-style: none; font: 600 1rem var(--display); }
 
-		<!-- Wrapper-->
-			<div id="wrapper">
+  /* Sections: heading sits in the left gutter */
+  section { display: grid; grid-template-columns: var(--gutter) 1fr; gap: 0 2rem; padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
+  section > h2 { font: 600 1rem/1.6 var(--display); margin: 0.2rem 0 0; color: var(--olive); }
+  .body { max-width: 40rem; }
+  h3 { font: 600 1.35rem/1.25 var(--display); margin: 0; letter-spacing: -0.01em; }
+  .work { margin: 0; padding: 0; list-style: none; }
+  .work li + li { margin-top: 2rem; }
+  .work p, .job p { margin: 0.35rem 0 0; }
+  .stat { font: 800 2.75rem/1 var(--display); letter-spacing: -0.03em; display: block; margin-bottom: 0.5rem; }
 
-				<!-- Nav -->
-					<nav id="nav">
-						<a href="#" class="icon solid fa-home"><span>Home</span></a>
-						<a href="#experience" class="icon solid fa-briefcase"><span>Experience</span></a>
-						<a href="#education" class="icon solid fa-graduation-cap"><span>Education</span></a>
-						<a href="#work" class="icon solid fa-folder"><span>My Projects</span></a>
-						<a href="#resume" class="icon solid fa-file"><span>Resume</span></a>
-						<a href="#contact" class="icon solid fa-envelope"><span>Contact</span></a>
-					</nav>
+  /* Timeline: years live in the gutter, because this part really is a sequence */
+  .timeline { grid-column: 1 / -1; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .job { display: grid; grid-template-columns: var(--gutter) 1fr; gap: 0 2rem; padding: 1.25rem 0; }
+  .job + .job { border-top: 1px dashed var(--rule); }
+  .job time { font: 400 0.95rem/1.9 var(--display); color: var(--slate); font-variant-numeric: tabular-nums; }
+  .job .where { color: var(--slate); font-style: italic; }
+  .job .body p { max-width: 40rem; }
 
-				<!-- Main -->
-					<div id="main">
+  .skills { margin: 0; display: grid; grid-template-columns: 9rem 1fr; gap: 0.6rem 1.5rem; }
+  .skills dt { font: 600 1rem/1.65 var(--display); }
+  .skills dd { margin: 0; }
 
-						<!-- Me -->
-							<article id="home" class="panel intro">
-								<header>
-									<h1>Vangelis Spathonis</h1>
-									<p>Software developer - Data Science Researcher</p>
-								</header>
-								<a href="#experience" class="jumplink pic">
-									<span class="arrow icon solid fa-chevron-right"></span>
-									<img style="object-fit: contain;" src="images/pic.png" alt="" />
-								</a>
-							</article>
+  footer { padding: 3rem 0 0; color: var(--slate); font-size: 1rem; }
 
+  @media (max-width: 720px) {
+    :root { --gutter: 1fr; }
+    header { padding: 3.5rem 0 3rem; }
+    section { grid-template-columns: 1fr; padding: 2.75rem 0; }
+    section > h2 { margin-bottom: 1rem; }
+    .timeline { margin-top: 0; }
+    .job { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 0.1rem; }
+    .skills dd { margin-bottom: 0.75rem; }
+  }
 
+  /* One orchestrated moment: the headline settles in on load */
+  @media (prefers-reduced-motion: no-preference) {
+    h1 { animation: settle 0.9s cubic-bezier(.2,.7,.2,1) both; }
+    .lede, .links { animation: settle 0.9s 0.15s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes settle { from { opacity: 0; transform: translateY(0.6rem); } }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="name">Vangelis Spathonis</p>
+    <h1>I build web products end to end, from the first screen to the API behind it.</h1>
+    <p class="lede">Senior front-end and full-stack engineer in Athens, open to relocation. Seven years of React, Angular, TypeScript and .NET, and lately streaming AI features on Azure. Co-founder and CTO of <a href="https://habulo.com/">Habulo</a>.</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/vangelis-spathonis-a16b80146">LinkedIn</a></li>
+      <li><a href="https://github.com/baggelisp">GitHub</a></li>
+      <li><a href="https://habulo.com/">Habulo</a></li>
+    </ul>
+  </header>
 
-							<!-- experience -->
-							<article id="experience" class="panel">
-								<header>
-									<h2 class="sec-title text-center">Experience</h2>
-								</header>
-								<section>
-									<div class="wrapper">
-										<h2>Web Developer</h2>
-										<p><a target="_blank" href="https://www.zulutrade.com/">ZuluTrade</a> - Full time</p>
-										<p>November 2020 - Present</p>
-										<p>Athens, Greece</p>
-									</div>
-								</section>
-								<section>
-									<div class="wrapper">
-										<h2>Junior Software Developer</h2>
-										<p><a target="_blank" href="https://projectagora.com/">Project Agora</a> - Full time</p>
-										<p>Jule 2019 - November 2020</p>
-										<p>Patras, Greece</p>
-									</div>
-								</section>
-							</article>
+  <main>
+    <section aria-labelledby="work">
+      <h2 id="work">Selected work</h2>
+      <ul class="work body">
+        <li>
+          <span class="stat">16M visits</span>
+          <h3><a href="https://asteia-status.gr">Asteia Status</a></h3>
+          <p>A Greek humour site I started as a teenager. It reached 500k visits a month at its peak with no paid ads, growing through SEO and running almost entirely on automation I wrote for sourcing, scheduling and publishing content.</p>
+        </li>
+        <li>
+          <h3><a href="https://habulo.com/">Habulo</a></h3>
+          <p>Digital loyalty and stamp cards that live in Apple and Google Wallet, with offers on the lock screen and no app to install. I co-founded it and lead the technology.</p>
+        </li>
+        <li>
+          <h3>AI document wizard</h3>
+          <p>A document-authoring flow for a multi-tenant SaaS platform, with streaming LLM output (Azure OpenAI, Microsoft Agent Framework), plus RAG and semantic search over vector search in SQL Server. React 19 on the front, .NET on the back.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/baggelisp/75GANG">75GANG</a></h3>
+          <p>An offline-first habit tracker for the 75 Hard challenge, built with React Native and Expo. No account and no server: everything stays on the device.</p>
+        </li>
+      </ul>
+    </section>
 
-							<!-- education -->
-							<article id="education" class="panel">
-								<header>
-									<h2 class="sec-title text-center">Education</h2>
-								</header>
-								<section>
-									<div class="wrapper">
-										<h2>Polytechnic University of Patras</h2>
-										<h2>Department of Electrical and Computer Engineering</h2>
-										<p>2014 - Present</p>
-										<p>Modules: Linear Algebra, Probabilities, Statistic, Computer Science (C, C++, Python, Java), Analogue and Digital Electronics, Telecommunication Electronics, Computer Aided Design of Integrated Circuits, Wireless Technology, Networked Embedded Systems, Real Time Distributed Systems, Algorithms, Object Oriented Programming ,Software Engineering, Operating Systems, Data Bases, Distributed and Ubiquitous Computing, Web Development (HTML,CSS ,JavaScript, PHP).</p>
-										<p>Thesis Projects and Research in Data Science</p>
-									</div>
-								</section>
-							</article>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <p class="body">Health-tech, online betting, fintech and enterprise consulting, in Scrum teams, on site and remote.</p>
+      <ol class="timeline" reversed>
+        <li class="job">
+          <time>2024 – 2026</time>
+          <div class="body">
+            <h3>Senior Software Engineer, LANGaware</h3>
+            <p class="where">Athens, health-tech, AI speech analysis</p>
+            <p>Built the core product's front end in React, Next.js and TypeScript, added server-side rendering, integrated Stripe subscriptions, and ran the bilingual marketing site.</p>
+          </div>
+        </li>
+        <li class="job">
+          <time>2023 – 2024</time>
+          <div class="body">
+            <h3>Software Engineer, Betsson Group</h3>
+            <p class="where">Remote, online betting</p>
+            <p>Rebuilt user registration as a configuration-driven form system, and built shared Angular and Stencil components in a micro front-end setup with NgRx.</p>
+          </div>
+        </li>
+        <li class="job">
+          <time>2022 – 2023</time>
+          <div class="body">
+            <h3>Analyst Programmer, ARHS Developments</h3>
+            <p class="where">Athens, enterprise consulting</p>
+            <p>Built enterprise web apps for Proximus, shipping Angular front ends as Web Components inside Magnolia CMS pages.</p>
+          </div>
+        </li>
+        <li class="job">
+          <time>2020 – 2021</time>
+          <div class="body">
+            <h3>Web Developer, ZuluTrade</h3>
+            <p class="where">Athens, social trading</p>
+            <p>Moved the platform from client-side to server-side rendering with Angular Universal, improving SEO and first load. Angular on the front, .NET Framework on the back.</p>
+          </div>
+        </li>
+        <li class="job">
+          <time>2019 – 2020</time>
+          <div class="body">
+            <h3>Junior Software Developer, Project Agora</h3>
+            <p class="where">Patras</p>
+            <p>Set up the company's first micro front-end architecture with Single-SPA, so teams could deploy modules independently.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-						<!-- Work -->
-							<article id="work" class="panel">
-								<header>
-									<h2 class="sec-title text-center">My Projects</h2>
-								</header>
-								<section>
-									<div class="row">
-										<div class="col-6 col-6-medium col-12-small">
-											<h6 class="project-title">Bokehh: The Photography Application</h6>
-											<a target="_blank" href="https://bokehh.herokuapp.com/" class="image fit"><img src="images/bokehh.png" alt=""></a>
-										</div>
-										<div class="col-6 col-6-medium col-12-small">
-											<h6 class="project-title">Tree Simulation</h6>
-											<a  target="_blank" href="https://github.com/baggelisp/Tree-Simulation" class="image fit"><img src="images/tree_final.jpg" alt=""></a>
-										</div>
-										<div class="col-6 col-6-medium col-12-small">
-											<h6 class="project-title">Friday: The Smart Home Web Application</h6>
-											<a target="_blank" href="https://baggelisp.github.io/projects/friday/" class="image fit"><img src="images/friday.png" alt=""></a>
-										</div>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="skills body">
+        <dt>Front end</dt><dd>React 19, Next.js, Angular, TypeScript, React Native, Tailwind, NgRx, SSR, micro front-ends</dd>
+        <dt>Back end</dt><dd>.NET 9/10, ASP.NET Core, EF Core, .NET Aspire, Node.js, NestJS, SQL Server, MongoDB</dd>
+        <dt>AI</dt><dd>Azure OpenAI, Microsoft Agent Framework, Semantic Kernel, RAG, vector search, MCP</dd>
+        <dt>Testing</dt><dd>Vitest, Jest, Playwright, Cypress, xUnit, Testcontainers</dd>
+        <dt>Delivery</dt><dd>Azure, Docker, GitHub Actions, code review, Scrum</dd>
+      </dl>
+    </section>
 
-										<div class="col-6 col-6-medium col-12-small">
-											<h6 class="project-title">Review and Redesign Website</h6>
-											<a target="_blank" href="https://xd.adobe.com/view/2e6a5a57-36bd-476b-5bbc-394fd0b80dec-585b/?fullscreen" class="image fit"><img src="images/ux.png" alt=""></a>
-										</div>
-										<div class="col-6 col-6-medium col-12-small">
-											<h6 class="project-title">Asteia Status</h6>
-											<a target="_blank" href="https://asteia-status.gr" class="image fit"><img src="images/as.png" alt=""></a>
-										</div>
-										<div class="col-6 col-6-medium col-12-small">
-											<h6 class="project-title">Student Service Management System</h6>
-											<a target="_blank" href="https://github.com/baggelisp/Student-Service-Management-System" class="image fit"><img src="images/baseis.jpg" alt=""></a>
-										</div>
-									</div>
-									<p style='text-align: center; margin-top: 20px;'>
-										Explore all my projects on <a href="https://github.com/baggelisp" target="_blank">github</a>.
-									</p>
-								</section>
-							</article>
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="body">
+        <h3>M.Eng. Electrical and Computer Engineering</h3>
+        <p>University of Patras, 2014 – 2020. Thesis: a full-stack app for managing online courses (Python, Flask, Angular).</p>
+      </div>
+    </section>
+  </main>
 
-						<!-- education -->
-						<article id="resume" class="panel">
-							<header>
-								<h2 class="sec-title text-center">DOWNLOAD MY CV
-								</h2>
-								<p>Find out what I've accomplished over the years
-								</p>
-							</header>
-							<section style="text-align:center">
-								<a target="_blank" href="Vangelis_Spathonis_CV.pdf" id="resume-button">Download Resume</a>
-							</section>
-						</article>
-
-						<!-- Contact -->
-							<article id="contact" class="panel">
-								<header>
-									<h2 class="sec-title text-center">Contact Me</h2>
-								</header>
-									<div class="text-center">
-										<p class="mtop-30 mbot-0">Email me</p>
-										<p class="mtop-30 mbot-0">baggelisp.keph@gmail.com</p>
-										<p class="mtop-30 mbot-0">...or find me on social</p>
-										<div class="social-container">
-											<ul class="social-icons">
-												<li><a target="_blank" href="https://www.facebook.com/baggelisp.kef"><i class="fa fa-facebook"></i></a></li>
-												<li><a target="_blank" href="https://www.instagram.com/baggelis_sp/"><i class="fa fa-instagram"></i></a></li>
-												<li><a target="_blank" href="https://twitter.com/baggelas"><i class="fa fa-twitter"></i></a></li>
-												<li><a target="_blank" href="https://www.linkedin.com/in/vangelis-spathonis-a16b80146/"><i class="fa fa-linkedin"></i></a></li>
-												<li><a target="_blank" href="https://github.com/baggelisp"><i class="fa fa-github"></i></a></li>
-											</ul>
-											</div>
-									</div>
-							</article>
-
-					</div>
-
-				<!-- Footer -->
-					<div id="footer">
-						<ul class="copyright">
-							<li>2020 &copy; Vangelis Spathonis.</li>
-						</ul>
-					</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+  <footer>
+    <p>The best way to reach me is on <a href="https://www.linkedin.com/in/vangelis-spathonis-a16b80146">LinkedIn</a>. Greek native, English C2.</p>
+  </footer>
+</div>
+</body>
 </html>
